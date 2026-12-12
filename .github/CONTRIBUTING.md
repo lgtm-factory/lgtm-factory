@@ -208,8 +208,8 @@
 
 ### 設定箇所
 
-- src/app/layout.ts
-  - next/fontでGoogle Fontsをインポート, 設定
+- index.html / terms.html / 404.html
+  - Google Fonts を <link> で読み込み、src/globals.css の CSS 変数（--font-ibmMono など）で設定
 - tailwind.config.ts
   - shadcn/uiのdocsに則ってCSS変数を設定
 

@@ -4,6 +4,9 @@
 
 @layer base {
   :root {
+    --font-ibmMono: "IBM Plex Mono";
+    --font-notojp: "Noto Sans JP";
+    --font-monoton: "Monoton";
     --background: 0 0% 100%;
     --foreground: 240 5% 26%; /* zinc-700 */
     --card: 0 0% 100%;

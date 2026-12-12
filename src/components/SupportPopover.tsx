@@ -1,5 +1,3 @@
-import Image from "next/image";
-import tapeImage from "../../public/tape.svg";
 import { siteMetadata } from "@/lib/constants";
 import { Popover, PopoverContent, PopoverTrigger } from "./shadcn-ui/popover";
 
@@ -21,8 +19,8 @@ function SupportPopover() {
     <Popover>
       <PopoverTrigger asChild>
         <div className="fixed bottom-4 right-4 z-50 hidden w-fit cursor-pointer hover:opacity-80 sm:bottom-8 sm:right-8 sm:block">
-          <Image
-            src={tapeImage}
+          <img
+            src="/tape.svg"
             alt="Support link banner"
             className="w-32 sm:w-40"
           />

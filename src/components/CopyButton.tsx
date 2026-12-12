@@ -1,8 +1,7 @@
-"use client";
-
 import { Button } from "@/components/shadcn-ui/button";
 import { toast } from "sonner";
 import { siteMetadata } from "@/lib/constants";
+import { siteUrl } from "@/lib/site-url";
 import { Copy } from "lucide-react";
 
 function copy(text: string) {
@@ -16,7 +15,7 @@ type CopyButtonProps = {
 };
 
 function CopyButton(props: CopyButtonProps): JSX.Element {
-  const githubMarkdownImage = `[![LGTM Factory](${siteMetadata.SITE_URL + props.url})](${siteMetadata.SITE_URL})`;
+  const githubMarkdownImage = `[![LGTM Factory](${siteUrl + props.url})](${siteMetadata.SITE_URL})`;
 
   switch (props.variant) {
     case "icon":

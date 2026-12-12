@@ -2,7 +2,7 @@ import Header from "@/components/Header";
 import { Toaster } from "@/components/shadcn-ui/sonner";
 import SupportPopover from "@/components/SupportPopover";
 
-export default function PageLayout({
+export default function Layout({
   children,
 }: Readonly<{
   children: React.ReactNode;

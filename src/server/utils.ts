@@ -1,12 +1,12 @@
+import { ImageResponse } from "workers-og";
 import getErrorData from "@/lgtm-data/error";
-import { NextRequest } from "next/server";
-import { ERRORS } from "../_constants";
-import { ImageResponse } from "next/og";
+import { ERRORS } from "./constants";
 import { GetLgtmData, InputData } from "@/types/lgtm-data";
-import { inputDataSchema } from "../_schemas";
+import { inputDataSchema } from "./schemas";
+import { themes } from "./themes.generated";
 
-export function getSearchParams(request: NextRequest) {
-  const searchParams = request.nextUrl.searchParams;
+export function getSearchParams(request: Request) {
+  const searchParams = new URL(request.url).searchParams;
   return {
     theme: searchParams.get("theme"),
     text: searchParams.get("text"),
@@ -30,9 +30,11 @@ export async function handleValidationError(inputData: InputData) {
 export async function importLgtmDataModule(
   theme: string,
 ): Promise<GetLgtmData> {
-  const { default: getLgtmData } = await import(
-    `../../../../../../lgtm-data/${theme}`
-  );
+  // 指定されたテーマが存在しない場合
+  if (!Object.hasOwn(themes, theme)) {
+    throw new Error(ERRORS.THEME_NOT_FOUND);
+  }
+  const getLgtmData = themes[theme];
 
   // ファイルは存在するが、中身に異常があり読み込めない場合
   if (typeof getLgtmData !== "function") {
@@ -58,7 +60,7 @@ export async function handleError(
     );
   }
   // 指定されたテーマが存在しない場合
-  if (error instanceof Error && error.message.includes("Cannot find module")) {
+  if (error instanceof Error && error.message === ERRORS.THEME_NOT_FOUND) {
     return await createErrorResponse(inputData, `Invalid theme: ${theme}`, 404);
   }
   // 予期せぬエラーが発生した場合

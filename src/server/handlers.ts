@@ -1,6 +1,5 @@
-import { NextRequest } from "next/server";
-import { ImageResponse } from "next/og";
-import { DEFAULT_VALUES } from "./_constants";
+import { ImageResponse } from "workers-og";
+import { DEFAULT_VALUES } from "./constants";
 import {
   importLgtmDataModule,
   getSearchParams,
@@ -8,11 +7,10 @@ import {
   handleError,
   validateInputData,
   handleValidationError,
-} from "./_utils";
+} from "./utils";
 
-export const runtime = "edge";
-
-export async function GET(request: NextRequest) {
+/** GET /api/v1/lgtm-images */
+export async function handleLgtmImages(request: Request): Promise<Response> {
   const cache = await caches.open("lgtm-images");
   const cacheKey = new Request(request.url);
 
@@ -55,5 +53,28 @@ export async function GET(request: NextRequest) {
     return response;
   } catch (error: unknown) {
     return await handleError(error, theme, inputData);
+  }
+}
+
+/** GET /api/v1/design-info */
+export async function handleDesignInfo(request: Request): Promise<Response> {
+  const theme = new URL(request.url).searchParams.get("theme");
+
+  if (!theme) {
+    return Response.json(null, { status: 400 });
+  }
+
+  const inputData = {
+    emoji: "",
+    text: "",
+    color: "",
+  };
+
+  try {
+    const getLgtmData = await importLgtmDataModule(theme);
+    const { designInfo } = await getLgtmData(inputData);
+    return Response.json(designInfo, { status: 200 });
+  } catch (_) {
+    return Response.json(null, { status: 400 });
   }
 }

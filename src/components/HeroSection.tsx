@@ -1,6 +1,3 @@
-import Image from "next/image";
-import heroImage from "../../public/logo.svg";
-
 export default function HeroSection() {
   return (
     <section className="flex items-end justify-between">
@@ -14,8 +11,8 @@ export default function HeroSection() {
         </p>
       </div>
       <div className="relative hidden md:block">
-        <Image
-          src={heroImage}
+        <img
+          src="/logo.svg"
           alt="Hero image"
           className="-z-10 w-[20vw] -translate-y-0.5 -scale-x-100 opacity-75"
         />

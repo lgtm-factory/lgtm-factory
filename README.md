@@ -99,12 +99,12 @@ GitHub プロフィールや、GitHub上のドキュメントの装飾など。�
 
 LGTM Factory の基本的な構成は、以下のとおりです:)
 
-- ⚡ Next.js v14/ App Router による、フルスタックアプリケーション
-- ☁️ Cloudflare Pages & Workers を使用したホスティング
+- ⚡ Vite + React による静的なページ
+- ☁️ Cloudflare Pages & Pages Functions を使用したホスティング（画像 API）
 - ⛑️ TypeScript による型チェック
 - 🌪️ Tailwind CSS でのスタイリング
 - 🐦‍⬛ Shadcn/ui のコンポーネントを使用
-- 📦 @vercel/og による画像生成
+- 📦 workers-og（Satori）による画像生成
 
 <br>
 

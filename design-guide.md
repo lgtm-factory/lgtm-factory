@@ -51,7 +51,7 @@ LGTM Factory への貢献（コントリビューション）を始めるには�
 もし、あなたが Web 開発者であれば、<br>
 Web サイト・UI コンポーネントを作成するように、LGTM ステッカーを作成できます。
 
-具体的な仕組みについては、`@vercel/og`の`ImageResponse`という機能で、画像生成を行っています。
+具体的な仕組みについては、`workers-og`の`ImageResponse`という機能（`@vercel/og`と同じ Satori を使った、Cloudflare 向けの実装）で、画像生成を行っています。
 
 `ImageResponse`の特徴としては、:
 
@@ -177,8 +177,11 @@ LGTM Factory に、デザインテーマを追加する方法は、２通りあ�
   <summary><strong>💡 テンプレート1: インラインスタイル</strong></summary>
 
 ```tsx
-import { GetLgtmDataResult, InputData } from "@/types/lgtm-data";
-import { ImageResponseOptions } from "next/server";
+import {
+  GetLgtmDataResult,
+  ImageResponseOptions,
+  InputData,
+} from "@/types/lgtm-data";
 
 async function getLgtmData(inputData: InputData): Promise<GetLgtmDataResult> {
   const designInfo = {
@@ -239,8 +242,11 @@ export default getLgtmData;
   <summary><strong>💡 テンプレート2: Tailwind CSSによるスタイリング</strong></summary>
 
 ```tsx
-import { GetLgtmDataResult, InputData } from "@/types/lgtm-data";
-import { ImageResponseOptions } from "next/server";
+import {
+  GetLgtmDataResult,
+  ImageResponseOptions,
+  InputData,
+} from "@/types/lgtm-data";
 
 async function getLgtmData(inputData: InputData): Promise<GetLgtmDataResult> {
   const designInfo = {
@@ -395,6 +401,8 @@ Webサイト上に掲載するため、必要なデザイン情報は、以下�
   ```zsh
   npm run dev
   ```
+  - http://localhost:3000 で画面を、`/api/v1/lgtm-images?theme=<new-file>` で画像を確認できます。
+  - `lgtm-data` にファイルを置くと、テーマ一覧に自動で追加されます。（反映されない場合は、`npm run dev` を再起動してください）
 - もしくは、
   ```zsh
   npm run preview

@@ -1,4 +1,4 @@
-name = "my-app"
-compatibility_date = "2024-11-11"
+name = "lgtm-factory"
+compatibility_date = "2025-12-01"
 compatibility_flags = ["nodejs_compat"]
-pages_build_output_dir = ".vercel/output/static"
+pages_build_output_dir = "dist"
