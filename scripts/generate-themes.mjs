@@ -2,8 +2,9 @@
 // （以前の Next.js 版と同じく、lgtm-data/ にファイルを置くだけでテーマが追加されます）
 import { readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = fileURLToPath(new URL("..", import.meta.url));
 const HIDDEN_THEMES = ["error", "opengraph"];
 
 const themes = readdirSync(path.join(root, "lgtm-data"))
