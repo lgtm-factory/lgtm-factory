@@ -1,5 +1,3 @@
-"use client";
-
 import { useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import { DesignInfo, InputData } from "@/types/lgtm-data";
@@ -8,12 +6,11 @@ import { Input } from "./shadcn-ui/input";
 import CopyButton from "./CopyButton";
 import DownloadButton from "./DownloadButton";
 import { ArrowUp } from "lucide-react";
-import Image from "next/image";
-import { DEFAULT_VALUES } from "@/app/api/v1/lgtm-images/_constants";
+import { DEFAULT_VALUES } from "@/server/constants";
 
 type ImageFormProps = {
   theme: string;
-  info: DesignInfo;
+  info: DesignInfo | null;
 };
 
 function ImageForm(props: ImageFormProps) {
@@ -37,7 +34,7 @@ function ImageForm(props: ImageFormProps) {
         <DownloadButton url={url} />
       </div>
       <div className="relative flex h-[360px] w-full bg-muted p-0">
-        <Image
+        <img
           width={1200}
           height={630}
           src={url}

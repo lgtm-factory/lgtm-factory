@@ -1,6 +1,9 @@
-import { GetLgtmDataResult, InputData } from "@/types/lgtm-data";
+import {
+  GetLgtmDataResult,
+  ImageResponseOptions,
+  InputData,
+} from "@/types/lgtm-data";
 import getFontData from "@/utils/google-font";
-import { ImageResponseOptions } from "next/server";
 
 async function getLgtmData(inputData: InputData): Promise<GetLgtmDataResult> {
   const designInfo = {

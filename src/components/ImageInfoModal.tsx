@@ -1,5 +1,4 @@
-import Image from "next/image";
-import { siteMetadata } from "@/lib/constants";
+import { useEffect, useState } from "react";
 import {
   Sheet,
   SheetContent,
@@ -14,20 +13,31 @@ type ImageInfoModalProps = {
   theme: string;
 };
 
-async function ImageInfoModal(props: ImageInfoModalProps) {
-  const response = await fetch(
-    `${siteMetadata.SITE_URL}/api/v1/design-info?theme=${props.theme}`,
-  );
+function ImageInfoModal(props: ImageInfoModalProps) {
+  const [designInfo, setDesignInfo] = useState<DesignInfo | null>(null);
 
-  const designInfo: DesignInfo = await response.json();
+  useEffect(() => {
+    let ignore = false;
+    fetch(`/api/v1/design-info?theme=${encodeURIComponent(props.theme)}`)
+      .then((response) => response.json())
+      .then((data: DesignInfo) => {
+        if (!ignore) setDesignInfo(data);
+      })
+      .catch(() => {});
+    return () => {
+      ignore = true;
+    };
+  }, [props.theme]);
 
   return (
     <Sheet>
       <SheetTrigger>
         <div className="flex h-full w-full cursor-pointer items-center hover:opacity-80 sm:aspect-square">
-          <Image
+          <img
             width={1200}
             height={630}
+            loading="lazy"
+            decoding="async"
             src={`/api/v1/lgtm-images?theme=${props.theme}`}
             alt={props.theme}
             className="max-h-full max-w-full object-contain"
